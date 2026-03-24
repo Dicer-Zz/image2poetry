@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+.python-version
+
+# Node.js
+node_modules/
+.next/
+out/
+
+# Data & Models
+data/
+data_pipeline/raw_data/
+data_pipeline/output/
+data_pipeline/chinese-poetry/
+models/
+*.bin
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.jsonl
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Vector DB data
+vector_data/
+
+# Benchmark results
+benchmark/results/
+
+# IDE
+.vscode/
+.idea/
+.qoder/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Runtime
+logs/
+*.log
+.pids/
+
+# uv
+uv.lock
