@@ -2,15 +2,28 @@
 
 ## 当前状态
 数据扩充完成，11365 首诗词（中文 9367 首 + 英文 1998 首）已入库。
-嵌入模型已升级为 Qwen3-VL-Embedding-2B，FAISS 索引使用优化参数重建中（`max_length=512` + SDPA + batch_size=64）。
+嵌入模型使用 SentenceTransformer (gte-large-zh)，Qwen3-VL-2B 在 MPS 上 segfault，暂不可用。
+项目已初始化 git 仓库，依赖使用 `uv` + `requirements.txt` 管理。
 
 ## 待完成任务
 
 ### 1. 验证搜索效果
-- [ ] 重建索引完成后，重启后端验证语义搜索准确性
-- [ ] 测试图片搜索（Qwen3-VL 支持多模态）
+- [ ] 使用 SentenceTransformer 重建索引后，验证语义搜索准确性
+- [ ] 测试中英文混合搜索
+
+### 2. Qwen3-VL 多模态（待解决 MPS segfault）
+- [ ] 排查 Qwen3-VL-Embedding-2B 在 MPS 上的 segfault 问题
+- [ ] 或迁移到 CUDA 服务器运行多模态搜索
 
 ## 已完成
+
+### 项目工程化（2026-03-24）
+- [x] 创建 `requirements.txt` 固定所有依赖版本
+- [x] 使用 `uv` 重建虚拟环境（替代 pip）
+- [x] 初始化 git 仓库，首次提交（80 files, 14984 insertions）
+- [x] 更新 `.gitignore`：排除 `.qoder/`、`data/`、`chinese-poetry/`、`.pids/`
+- [x] 修复 `routes.py` 重复路由定义（删除 L253-336 重复代码）
+- [x] 发现 Qwen3-VL-2B 在 MPS 上加载时 segfault，回退使用 SentenceTransformer
 
 ### 推理加速优化（2026-03-22）
 - [x] `max_length` 从 8192 降至 512（古诗短文本，减少 16 倍 padding 计算）
@@ -70,8 +83,11 @@ curl -s 'http://localhost:8000/api/search/text' \
   -H 'Content-Type: application/json' \
   -d '{"text": "月亮", "top_k": 5}'
 
-# 重建 FAISS 索引（Qwen3-VL，优化参数）
-python scripts/rebuild_faiss_qwen3vl.py
+# 重建 FAISS 索引（SentenceTransformer，当前可用）
+python scripts/rebuild_faiss.py
+
+# 重建 FAISS 索引（Qwen3-VL，需 CUDA 或修复 MPS 问题）
+# python scripts/rebuild_faiss_qwen3vl.py
 ```
 
 ## 数据统计
